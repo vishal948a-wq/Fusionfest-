@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fusion Fest Valentine</title>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  background: linear-gradient(135deg,#ff0844,#ff5f6d,#b721ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+.container{
+  width:100%;
+  max-width:420px;
+  padding:20px;
+}
+.card{
+  backdrop-filter: blur(16px);
+  background: rgba(255,255,255,0.15);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.35);
+  animation: pop 0.6s ease;
+}
+@keyframes pop{
+  from{transform:scale(0.9);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+h1{
+  text-align:center;
+  margin:0;
+  font-size:32px;
+}
+.tag{
+  text-align:center;
+  font-size:14px;
+  opacity:0.95;
+  margin:12px 0 20px;
+}
+input,select{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  margin-top:10px;
+  font-size:15px;
+  outline:none;
+}
+select{background:#fff}
+.btn{
+  width:100%;
+  margin-top:16px;
+  padding:16px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+.pay{
+  background: linear-gradient(135deg,#ffe53b,#ff2525);
+}
+.pay:hover{transform:scale(1.05)}
+.confirm{
+  background:#00ffb3;
+  color:#000;
+}
+.ticket{
+  display:none;
+  margin-top:22px;
+  background:#fff;
+  color:#000;
+  border-radius:20px;
+  padding:20px;
+}
+.ticket h2{
+  text-align:center;
+  color:#ff0844;
+}
+#qr{
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+}
+.small{
+  font-size:12px;
+  text-align:center;
+  opacity:0.8;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>💘 Fusion Fest</h1>
+    <div class="tag">
+      Valentine Celebration ❤️<br>
+      🎤 Stand-Up Comedy • 🎶 Live Music<br>
+      🙈 Blind Date • 💑 Couple Music • 👠 Ramp Walk<br><br>
+      📍 Skyline, North Lakhimpur<br>
+      ⏰ 4:00 PM Onwards
+    </div>
+
+    <input id="name" placeholder="Your Full Name">
+    <input id="phone" placeholder="Phone Number">
+
+    <select id="type">
+      <option value="49">Single Pass – ₹49</option>
+      <option value="69">Couple Pass – ₹69</option>
+    </select>
+
+    <button class="btn pay" onclick="payUpi()">💳 Pay via UPI</button>
+    <button class="btn confirm" onclick="generateTicket()">✅ I Have Paid</button>
+
+    <div class="ticket" id="ticket">
+      <h2>🎟 Entry Pass</h2>
+      <p><b>Name:</b> <span id="tname"></span></p>
+      <p><b>Ticket ID:</b> <span id="tid"></span></p>
+      <p><b>Venue:</b> Skyline, North Lakhimpur</p>
+      <p><b>Time:</b> 4:00 PM Onwards</p>
+
+      <div id="qr"></div>
+
+      <div class="small">
+        Show this QR at entry • One-time entry only
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function payUpi(){
+  const nameInput = document.getElementById("name").value;
+  const phoneInput = document.getElementById("phone").value;
+  const amount = document.getElementById("type").value;
+
+  if(!nameInput || !phoneInput){
+    alert("Please enter name and phone number");
+    return;
+  }
+
+  const upiId = "gogoijayprakash@okhdfcbank";
+  const upiLink =
+    "upi://pay?pa=" + upiId +
+    "&pn=FusionFest" +
+    "&am=" + amount +
+    "&cu=INR";
+
+  window.location.href = upiLink;
+}
+
+function generateTicket(){
+  const nameInput = document.getElementById("name").value;
+  const phoneInput = document.getElementById("phone").value;
+
+  if(!nameInput || !phoneInput){
+    alert("Please fill details first");
+    return;
+  }
+
+  const ticketId = "FFV-" + Math.floor(100000 + Math.random() * 900000);
+
+  document.getElementById("ticket").style.display = "block";
+  document.getElementById("tname").innerText = nameInput;
+  document.getElementById("tid").innerText = ticketId;
+
+  document.getElementById("qr").innerHTML = "";
+
+  new QRCode(document.getElementById("qr"),{
+    text:
+      "Fusion Fest Valentine\n" +
+      "Ticket ID: " + ticketId + "\n" +
+      "Name: " + nameInput + "\n" +
+      "Venue: Skyline, North Lakhimpur\n" +
+      "Time: 4:00 PM Onwards",
+    width:150,
+    height:150
+  });
+}
+</script>
+
+</body>
+                                                       </html>
